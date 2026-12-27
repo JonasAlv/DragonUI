@@ -70,6 +70,7 @@ stub("ChatEdit_InsertLink", noop)
 stub("PlayerFrame_ToPlayerArt", noop)
 stub("PartyMemberFrame_UpdateAssignedRoles", noop)
 stub("UnitFrame_UpdateTooltip", noop)
+stub("InspectFrame_UnitChanged", noop)
 
 if not _G.UIPARENT_MANAGED_FRAME_POSITIONS then
     _G.UIPARENT_MANAGED_FRAME_POSITIONS = {}
