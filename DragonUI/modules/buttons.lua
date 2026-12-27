@@ -542,7 +542,7 @@ local function StoreOriginalButtonState(button)
     }
     
     -- Store normal texture points
-    if normal then
+    if type(normal) == "table" and normal.GetNumPoints then
         for i = 1, normal:GetNumPoints() do
             local point, relativeTo, relativePoint, xOfs, yOfs = normal:GetPoint(i)
             table.insert(ButtonsModule.originalValues[button].normalPoints, {point, relativeTo, relativePoint, xOfs, yOfs})
@@ -1325,7 +1325,8 @@ local function SetupHooks()
     hooksecurefunc(GameTooltip, 'SetShapeshift', HideActionTooltip)
     -- Pet commands (Attack, Follow...) fill the tooltip with SetText, never SetPetAction.
     hooksecurefunc('PetActionButton_OnEnter', function(button)
-        if GameTooltip:IsOwned(button) then
+        button = (type(button) == 'table' and button) or this
+        if button and GameTooltip:IsOwned(button) then
             HideActionTooltip(GameTooltip)
         end
     end)

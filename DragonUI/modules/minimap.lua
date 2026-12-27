@@ -1132,7 +1132,9 @@ local function ReplaceBlizzardFrame(frame)
         gameTimeFrame:SetPoint("LEFT", MinimapBorderTop, "RIGHT", 3, -1)
         gameTimeFrame:SetSize(26, 24)
         gameTimeFrame:SetHitRectInsets(0, 0, 0, 0)
-        gameTimeFrame:GetFontString():Hide()
+        if gameTimeFrame.GetFontString and gameTimeFrame:GetFontString() then
+            gameTimeFrame:GetFontString():Hide()
+        end
 
         UpdateCalendarDate()
 

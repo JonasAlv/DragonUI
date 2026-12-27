@@ -1269,11 +1269,12 @@ local function CreateDragonflightUIXPBar()
     f.Border = CreateXpStrip(f, f.Bar, "OVERLAY", "XP\\Overlay", 1)
 
     -- Text (shown on hover via HIGHLIGHT, or always via OVERLAY)
-    f.Text = f.Bar:CreateFontString(nil, "HIGHLIGHT", "SystemFont_Outline_Small")
+    local xpFont = addon.isVanilla and "GameFontNormalSmall" or "SystemFont_Outline_Small"
+    f.Text = f.Bar:CreateFontString(nil, "HIGHLIGHT", xpFont)
     f.Text:SetTextColor(1, 1, 1, 1)
     f.Text:SetPoint("CENTER", 0, 1)
 
-    f.TextPercent = f.Bar:CreateFontString(nil, "HIGHLIGHT", "SystemFont_Outline_Small")
+    f.TextPercent = f.Bar:CreateFontString(nil, "HIGHLIGHT", xpFont)
     f.TextPercent:SetTextColor(1, 1, 1, 1)
     f.TextPercent:SetPoint("LEFT", f.Text, "RIGHT", 0, 0)
 

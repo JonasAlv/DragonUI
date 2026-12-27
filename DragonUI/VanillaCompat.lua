@@ -75,6 +75,12 @@ stub("GetRealNumPartyMembers", function()
     return (_G.GetNumPartyMembers and _G.GetNumPartyMembers()) or 0
 end)
 stub("PartyMemberFrame_UpdateAssignedRoles", noop)
+stub("PartyMemberFrame_UpdateOnlineStatus", noop)
+stub("WorldMap_ToggleSizeUp", noop)
+stub("FloatingChatFrame_OnMouseScroll", noop)
+stub("GetArenaTeam", noop)
+stub("UnitCastingInfo", noop)
+stub("UnitChannelInfo", noop)
 stub("UnitFrame_UpdateTooltip", noop)
 stub("InspectFrame_UnitChanged", noop)
 
@@ -92,6 +98,9 @@ local stringDefaults = {
     SHIFT_KEY = "SHIFT",
     NONE_KEY = "None",
     QUEST_POI_COMPLETE_SWAP = "",
+    OBJECTIVES_TRACKER_LABEL = "Objectives",
+    STAT_FORMAT = "%s:",
+    FEATURE_BECOMES_AVAILABLE_AT_LEVEL = "Available at level %d.",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then

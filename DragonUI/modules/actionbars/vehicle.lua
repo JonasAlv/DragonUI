@@ -250,7 +250,7 @@ local function CreateVehicleExitButton()
         'CheckButton',
         'DragonUI_VehicleExitButton',
         UIParent,
-        'SecureHandlerClickTemplate,SecureHandlerStateTemplate'
+        (not addon.isVanilla) and 'SecureHandlerClickTemplate,SecureHandlerStateTemplate' or nil
     )
 
     local btnsize = config.additional.size or 30

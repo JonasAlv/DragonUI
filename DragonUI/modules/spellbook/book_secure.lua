@@ -254,7 +254,7 @@ local function buildSlot(root, slot)
 end
 
 local function buildClose(root)
-    local close = CreateFrame("Button", "DragonUI_SpellbookFrameCloseButton", root, "SecureHandlerClickTemplate")
+    local close = CreateFrame("Button", "DragonUI_SpellbookFrameCloseButton", root, (not addon.isVanilla) and "SecureHandlerClickTemplate" or nil)
     close:SetSize(24, 24)
     close:SetPoint("TOPRIGHT", root, "TOPRIGHT", 1, 0)
     close:SetFrameLevel(Book.Level("buttons"))

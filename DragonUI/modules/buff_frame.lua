@@ -966,14 +966,12 @@ function BuffFrameModule:Enable()
     -- Without this lock, Blizzard re-anchors CB on ticket open/close, pulling
     -- the entire buff chain to the wrong position even though dragonUIBuffFrame
     -- (and the toggle button) stay put.
-    ConsolidatedBuffs.ClearAllPoints = function(self)
-        if not buffFramePositionLocked or not dragonUIBuffFrame then
-            return original_CB_ClearAllPoints(self)
-        end
-        -- Noop when locked
-    end
-    
     if ConsolidatedBuffs then
+        ConsolidatedBuffs.ClearAllPoints = function(self)
+            if not buffFramePositionLocked or not dragonUIBuffFrame then
+                return original_CB_ClearAllPoints(self)
+            end
+        end
         ConsolidatedBuffs.SetPoint = function(self, ...)
             if not buffFramePositionLocked or not dragonUIBuffFrame then
                 return original_CB_SetPoint(self, ...)
