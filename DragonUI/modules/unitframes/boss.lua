@@ -166,7 +166,7 @@ end
 -- can't catch with just TargetFrame_Update hooks.
 
 local function CreateSecureBossAnchor(wrapper, bossFrame, bossIndex)
-    local anchor = CreateFrame("Frame", nil, wrapper, "SecureHandlerStateTemplate")
+    local anchor = CreateFrame("Frame", nil, wrapper, (not addon.isVanilla) and "SecureHandlerStateTemplate" or nil)
     anchor:SetAllPoints(wrapper)
     anchor:SetFrameRef("bossFrame", bossFrame)
     anchor:SetAttribute("unit", "boss" .. bossIndex)

@@ -28,7 +28,7 @@ local function RehomePossessBar()
     local corner = CreateFrame("Frame", nil, UIParent)
     corner:SetPoint("BOTTOMLEFT", ActionButton1, "BOTTOMLEFT")
     corner:SetPoint("TOPRIGHT", PetActionButton1, "TOPRIGHT")
-    local holder = CreateFrame("Frame", "DragonUI_PossessBar", UIParent, "SecureHandlerStateTemplate")
+    local holder = CreateFrame("Frame", "DragonUI_PossessBar", UIParent, (not addon.isVanilla) and "SecureHandlerStateTemplate" or nil)
     holder:SetSize(NUM_POSSESS_SLOTS * (size + gap) - gap, size)
     holder:SetPoint("TOPLEFT", corner, "TOPLEFT")
     -- It covers the first pet slots, which an Eye of Kilrogg leaves empty but still clickable.
