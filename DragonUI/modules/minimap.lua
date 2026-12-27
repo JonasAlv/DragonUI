@@ -1562,7 +1562,7 @@ local function ReplaceBlizzardFrame(frame)
     end)
 
     -- In hybrid mode, don't override tracking button scripts -SexyMap's Buttons module handles them
-    if not isHybridMode then
+    if not isHybridMode and minimapTrackingButton then
         --  MANUALLY CONTROL BUTTON MOVEMENT
         minimapTrackingButton:SetScript("OnMouseDown", function(self, button)
             AnchorPushedHighlight(self, MiniMapTracking, true)

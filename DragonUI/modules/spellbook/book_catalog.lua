@@ -115,15 +115,17 @@ end
 -- The client already knows the top-rank slots; rank text differs by locale and is never read.
 function Book.ReadTab(tab, allRanks)
     local _, _, offset, count, topOffset, topCount = GetSpellTabInfo(tab)
+    if not offset or not count then return {} end
     local firstSlot = offset + 1
-    if not allRanks then offset, count = topOffset, topCount end
+    local useTop = (not allRanks) and topOffset and topCount and GetKnownSlotFromHighestRankSlot
+    if useTop then offset, count = topOffset, topCount end
     local shelf = {}
     for slot = offset + 1, offset + count do
         local index = slot
-        if not allRanks then index = GetKnownSlotFromHighestRankSlot(slot) end
+        if useTop then index = GetKnownSlotFromHighestRankSlot(slot) end
         local entry = index and index > 0 and Book.ReadSlot(index, "spell")
         if entry then
-            if not allRanks and not entry.passive then entry.lower = lowerRanks(entry, firstSlot) end
+            if useTop and not entry.passive then entry.lower = lowerRanks(entry, firstSlot) end
             shelf[#shelf + 1] = entry
         end
     end

@@ -350,6 +350,9 @@ local function ReplaceBlizzardFrame(frame)
     end)
 
     local consolidatedBuffFrame = ConsolidatedBuffs
+    if not consolidatedBuffFrame then
+        return
+    end
     consolidatedBuffFrame:SetMovable(true)
     consolidatedBuffFrame:SetUserPlaced(true)
     original_CB_ClearAllPoints(consolidatedBuffFrame)

@@ -524,10 +524,12 @@ local function setupVehiclePower()
         end
 
         local fill = _G[gauge.name .. "Background"]
-        fill:SetParent(bar)
-        fill:SetTexture("Interface\\Tooltips\\UI-Tooltip-Background")
-        CropRegion(fill, gauge.backing)
-        fill:SetVertexColor(tint.r, tint.g, tint.b)
+        if fill then
+            fill:SetParent(bar)
+            fill:SetTexture("Interface\\Tooltips\\UI-Tooltip-Background")
+            CropRegion(fill, gauge.backing)
+            fill:SetVertexColor(tint.r, tint.g, tint.b)
+        end
     end
 end
 

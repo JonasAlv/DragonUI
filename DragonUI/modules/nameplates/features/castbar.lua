@@ -1448,6 +1448,7 @@ local function ShouldUseNativePatchSync(cfg)
 end
 
 local function RaidIconNameFromFlags(flags)
+    if type(flags) ~= "number" then flags = tonumber(flags) end
     if not flags or not COMBATLOG_OBJECT_RAIDTARGET_MASK then return nil end
     if bit.band(flags, COMBATLOG_OBJECT_RAIDTARGET_MASK) == 0 then return nil end
     for i = 1, 8 do
