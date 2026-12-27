@@ -432,7 +432,7 @@ end
 
 local function updateVehicleButtons()
     if not vehiclebar then return end
-    for slot = 1, VEHICLE_MAX_ACTIONBUTTONS do
+    for slot = 1, (VEHICLE_MAX_ACTIONBUTTONS or 0) do
         local label = "VehicleMenuBarActionButton" .. slot
         local ref = _G[label]
         if ref then vehiclebar:SetFrameRef(label, ref) end

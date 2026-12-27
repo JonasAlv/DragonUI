@@ -26,7 +26,7 @@ StaticPopupDialogs["DRAGONUI_ENABLE_EQUIPMENT_MANAGER"] = {
     button1 = YES,
     button2 = NO,
     OnAccept = function()
-        if SetCVar then SetCVar(CVAR, 1) end
+        if not addon.isVanilla and SetCVar then SetCVar(CVAR, 1) end
         if CP.RefreshEquipmentTabState then CP.RefreshEquipmentTabState() end
         if isEnabled() and CP.SelectSidebarTab then CP.SelectSidebarTab(CP.PANE_EQUIPMENT) end
     end,

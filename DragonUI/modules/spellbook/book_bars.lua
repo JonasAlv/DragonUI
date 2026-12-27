@@ -82,7 +82,11 @@ local function actionSpells(action)
     if kind ~= "spell" then return nil end
     local id, name, rank = tonumber(spellID), nil, nil
     if id then name, rank = GetSpellInfo(id) end
-    if not name then name, rank = GetSpellName(index, "spell") end
+    if not name and addon.isVanilla and index then
+        name, rank = GetSpellInfo(index)
+    elseif not name and index then
+        name, rank = GetSpellName(index, "spell")
+    end
     if not name then return nil end
     local spells = {}
     noteExact(spells, name, rank)

@@ -235,6 +235,12 @@ stub("WorldMapFrame_DisplayQuestPOI", noop)
 stub("WorldMapFrame_SetMapName", noop)
 stub("WorldMapFrame_DisplayQuests", noop)
 stub("WatchFrame_GetCurrentMapQuests", noop)
+stub("GetContainerNumFreeSlots", function(bag)
+    if _G.C_Container and _G.C_Container.GetContainerNumFreeSlots then
+        return _G.C_Container.GetContainerNumFreeSlots(bag)
+    end
+    return 0, 0
+end)
 stub("BuffFrame_UpdateAllBuffAnchors", noop)
 stub("DebuffButton_UpdateAnchors", noop)
 stub("LFDSearchStatus_Update", noop)

@@ -324,6 +324,10 @@ end
 
 -- Off, the CVar makes the client count no quests, so Blizzard's next pass builds no pins at all.
 local function guardQuestPins()
+    if not WatchFrame then
+        pinsHeld = false
+        return
+    end
     if not WatchFrame.showObjectives then
         -- The player switched objectives off: the CVar is theirs again.
         pinsHeld = false

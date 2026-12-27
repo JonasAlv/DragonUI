@@ -3621,8 +3621,12 @@ function MinimapModule:ApplyAllSettings()
 
     --  APPLY PLAYER ARROW SIZE
     if settings.player_arrow_size and Minimap then
-        Minimap:SetPlayerTextureHeight(settings.player_arrow_size)
-        Minimap:SetPlayerTextureWidth(settings.player_arrow_size)
+        if Minimap.SetPlayerTextureHeight then
+            Minimap:SetPlayerTextureHeight(settings.player_arrow_size)
+        end
+        if Minimap.SetPlayerTextureWidth then
+            Minimap:SetPlayerTextureWidth(settings.player_arrow_size)
+        end
     end
 
     UpdateCornerIconsPosition()
