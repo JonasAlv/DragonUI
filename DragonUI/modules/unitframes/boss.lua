@@ -637,7 +637,8 @@ local function HookClassification()
     if BossModule.classificationHooked then return end
 
     hooksecurefunc("TargetFrame_CheckClassification", function(self, forceNormalTexture)
-        -- Only process boss frames
+        self = (type(self) == "table" and self) or this
+        if not self or not self.GetName then return end
         local frameName = self:GetName()
         if not frameName or not frameName:match("^Boss%dTargetFrame$") then return end
         if InCombatLockdown() then return end
@@ -756,6 +757,8 @@ local function HookTargetFrameUpdate()
     if BossModule.targetFrameUpdateHooked then return end
 
     local function RefreshBossTargetFrameLayout(self)
+        self = (type(self) == "table" and self) or this
+        if not self or not self.GetName then return end
         local frameName = self:GetName()
         if not frameName or not frameName:match("^Boss%dTargetFrame$") then return end
 

@@ -228,6 +228,7 @@ function UF.TargetStyle.Create(opts)
     -- ================================================================
 
     local function RestoreNativePortrait()
+        if not Portrait then return end
         if UnitExists(unitToken) then
             -- Do NOT force a draw layer here. Previously this set
             -- Portrait:SetDrawLayer("ARTWORK", 0) on every refresh, which
