@@ -169,7 +169,7 @@ end
 
 function Book.InstallAccess()
     keyOwner = CreateFrame("Frame")
-    local keyButton = CreateFrame("Button", "DragonUI_SpellbookToggle", UIParent, "SecureHandlerClickTemplate")
+    local keyButton = CreateFrame("Button", "DragonUI_SpellbookToggle", UIParent, not addon.isVanilla and "SecureHandlerClickTemplate" or nil)
     keyButton:Hide()
     keyButton:RegisterForClicks("AnyUp")
     SecureHandlerSetFrameRef(keyButton, "root", Book.root)

@@ -288,7 +288,20 @@ local function buildStatRow(parent, name, isEven, ownerStatIndex)
     value:SetPoint("RIGHT", row, "RIGHT", -8, 0)
 
     row:EnableMouse(true)
-    row:SetScript("OnEnter", PaperDollStatTooltip)
+    row:SetScript("OnEnter", function(self)
+        if addon.isVanilla then
+            if self.tooltip then
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetText(self.tooltip, 1, 1, 1)
+                if self.tooltip2 then
+                    GameTooltip:AddLine(self.tooltip2, NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b, true)
+                end
+                GameTooltip:Show()
+            end
+            return
+        end
+        PaperDollStatTooltip(self)
+    end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     return row
 end
@@ -322,7 +335,20 @@ local function buildHeadlineRow(parent, name)
     row.Value = value
 
     row:EnableMouse(true)
-    row:SetScript("OnEnter", PaperDollStatTooltip)
+    row:SetScript("OnEnter", function(self)
+        if addon.isVanilla then
+            if self.tooltip then
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetText(self.tooltip, 1, 1, 1)
+                if self.tooltip2 then
+                    GameTooltip:AddLine(self.tooltip2, NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b, true)
+                end
+                GameTooltip:Show()
+            end
+            return
+        end
+        PaperDollStatTooltip(self)
+    end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     return row
 end

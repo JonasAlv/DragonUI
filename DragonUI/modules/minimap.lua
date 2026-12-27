@@ -1200,10 +1200,12 @@ local function ReplaceBlizzardFrame(frame)
         end
 
         local minimapTracking = MiniMapTracking
-        minimapTracking:ClearAllPoints()
-        -- Mirrors the calendar's gap: the plate stops 3 cell px short of this frame's right edge.
-        minimapTracking:SetPoint("RIGHT", MinimapBorderTop, "LEFT", -3 + 3 * 26 / 21, -1)
-        minimapTracking:SetSize(26, 24)
+        if minimapTracking then
+            minimapTracking:ClearAllPoints()
+            -- Mirrors the calendar's gap: the plate stops 3 cell px short of this frame's right edge.
+            minimapTracking:SetPoint("RIGHT", MinimapBorderTop, "LEFT", -3 + 3 * 26 / 21, -1)
+            minimapTracking:SetSize(26, 24)
+        end
 
         local minimapMailFrame = MiniMapMailFrame
         minimapMailFrame:SetSize(20, 14)
@@ -1214,45 +1216,47 @@ local function ReplaceBlizzardFrame(frame)
         minimapMailIconTexture:SetAllPoints(minimapMailFrame)
         minimapMailIconTexture:SetAtlasTexture('Minimap-Mail-Normal', true)
 
-        local backgroundTexture = _G[minimapTracking:GetName() .. "Background"]
-        backgroundTexture:SetAllPoints(minimapTracking)
-        backgroundTexture:SetAtlasTexture('Minimap-Tracking-Background', true)
+        if minimapTracking then
+            local backgroundTexture = _G[minimapTracking:GetName() .. "Background"]
+            backgroundTexture:SetAllPoints(minimapTracking)
+            backgroundTexture:SetAtlasTexture('Minimap-Tracking-Background', true)
 
-        local minimapTrackingButton = _G[minimapTracking:GetName() .. 'Button']
-        minimapTrackingButton:ClearAllPoints()
-        minimapTrackingButton:SetPoint("CENTER", minimapTracking, "CENTER", TrackingPlateCenter())
+            local minimapTrackingButton = _G[minimapTracking:GetName() .. 'Button']
+            minimapTrackingButton:ClearAllPoints()
+            minimapTrackingButton:SetPoint("CENTER", minimapTracking, "CENTER", TrackingPlateCenter())
 
-        -- 17x15 binoculars plus room for the press shift (gen_minimap_tracking.py).
-        minimapTrackingButton:SetSize(20, 18)
-        minimapTrackingButton:SetHitRectInsets(0, 0, 0, 0)
+            -- 17x15 binoculars plus room for the press shift (gen_minimap_tracking.py).
+            minimapTrackingButton:SetSize(20, 18)
+            minimapTrackingButton:SetHitRectInsets(0, 0, 0, 0)
 
-        -- Left clicks stay Blizzard's own OnClick: the tracking menu must open from secure code.
-        minimapTrackingButton:RegisterForClicks("LeftButtonUp")
+            -- Left clicks stay Blizzard's own OnClick: the tracking menu must open from secure code.
+            minimapTrackingButton:RegisterForClicks("LeftButtonUp")
 
-        local shineTexture = _G[minimapTrackingButton:GetName() .. "Shine"]
-        shineTexture:SetTexture(nil)
+            local shineTexture = _G[minimapTrackingButton:GetName() .. "Shine"]
+            shineTexture:SetTexture(nil)
 
-        local normalTexture = minimapTrackingButton:GetNormalTexture() or minimapTrackingButton:CreateTexture(nil, "BORDER")
-        normalTexture:SetAllPoints(minimapTrackingButton)
-        normalTexture:SetAtlasTexture('Minimap-Tracking-Normal', true)
+            local normalTexture = minimapTrackingButton:GetNormalTexture() or minimapTrackingButton:CreateTexture(nil, "BORDER")
+            normalTexture:SetAllPoints(minimapTrackingButton)
+            normalTexture:SetAtlasTexture('Minimap-Tracking-Normal', true)
 
-        minimapTrackingButton:SetNormalTexture(normalTexture)
+            minimapTrackingButton:SetNormalTexture(normalTexture)
 
-        local highlightTexture = minimapTrackingButton:GetHighlightTexture()
-        highlightTexture:SetAllPoints(minimapTrackingButton)
-        highlightTexture:SetAtlasTexture('Minimap-Tracking-Highlight', true)
+            local highlightTexture = minimapTrackingButton:GetHighlightTexture()
+            highlightTexture:SetAllPoints(minimapTrackingButton)
+            highlightTexture:SetAtlasTexture('Minimap-Tracking-Highlight', true)
 
-        local pushedTexture = minimapTrackingButton:GetPushedTexture() or minimapTrackingButton:CreateTexture(nil, "BORDER")
-        pushedTexture:SetAllPoints(minimapTrackingButton)
-        pushedTexture:SetAtlasTexture('Minimap-Tracking-Pushed', true)
+            local pushedTexture = minimapTrackingButton:GetPushedTexture() or minimapTrackingButton:CreateTexture(nil, "BORDER")
+            pushedTexture:SetAllPoints(minimapTrackingButton)
+            pushedTexture:SetAtlasTexture('Minimap-Tracking-Pushed', true)
 
-        minimapTrackingButton:SetPushedTexture(pushedTexture)
+            minimapTrackingButton:SetPushedTexture(pushedTexture)
+        end
     end
     -- else: In hybrid mode, SexyMap's Buttons module handles tracking/mail positioning
 
     -- Resolve minimapTrackingButton at outer scope for click scripts below
     -- (the local above is only in the non-hybrid block)
-    local minimapTrackingButton = _G[MiniMapTracking:GetName() .. 'Button']
+    local minimapTrackingButton = MiniMapTracking and _G[MiniMapTracking:GetName() .. 'Button']
 
     local minimapFrame = Minimap
     minimapFrame:ClearAllPoints()

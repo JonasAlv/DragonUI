@@ -232,7 +232,7 @@ end
 -- CVars and config snapshot
 
 function E.SyncThreatCVar()
-    if not GetCVar or not SetCVar then return end
+    if addon.isVanilla or not GetCVar or not SetCVar then return end
     -- Shared with unitframes threat-%; forced for whole session, not just nameplate glow.
     if not NP.module.threatCVarApplied then
         NP.module.savedThreatWarning = GetCVar("threatWarning")

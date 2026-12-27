@@ -18,6 +18,7 @@ local function CropRegion(region, box)
 end
 
 local function DressButtonFace(button, face, file, box, blend)
+    if not button then return end
     button["Set" .. face .. "Texture"](button, file)
     local art = button["Get" .. face .. "Texture"](button)
     if not art then return end
