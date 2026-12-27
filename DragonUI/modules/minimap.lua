@@ -2543,8 +2543,8 @@ MinimapModule.UpdateRotation = function()
         end
     end
 
-    MinimapNorthTag:Hide()
-    MinimapCompassTexture:Hide()
+    if MinimapNorthTag then MinimapNorthTag:Hide() end
+    if MinimapCompassTexture then MinimapCompassTexture:Hide() end
 end
 
 local selectedRaidDifficulty

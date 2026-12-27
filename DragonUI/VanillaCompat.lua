@@ -244,6 +244,9 @@ stub("WorldMapFrame_SetMapName", noop)
 stub("WorldMapFrame_DisplayQuests", noop)
 stub("WatchFrame_GetCurrentMapQuests", noop)
 stub("WorldMapQuestPOI_OnClick", noop)
+stub("WorldMapUnit_Update", noop)
+stub("WorldMapUnit_OnEnter", noop)
+stub("GetLFGDungeonInfo", noop)
 stub("GetContainerNumFreeSlots", function(bag)
     if _G.C_Container and _G.C_Container.GetContainerNumFreeSlots then
         return _G.C_Container.GetContainerNumFreeSlots(bag)
@@ -293,6 +296,7 @@ local stringDefaults = {
     PLAYERSTAT_DEFENSES = "Defense",
     LFD_LEVEL_FORMAT_RANGE = "(%d - %d)",
     LFD_LEVEL_FORMAT_SINGLE = "(%d)",
+    QUEST_DASH = "- ",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then
