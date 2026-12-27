@@ -1,0 +1,117 @@
+local _, ns = ...
+local _G = getfenv(0)
+
+local _, _, _, toc = GetBuildInfo()
+ns.isVanilla = (tonumber(toc) or 11200) < 20000
+
+if not ns.isVanilla then
+    return
+end
+
+local function stub(name, fn)
+    if not _G[name] then
+        _G[name] = fn
+    end
+end
+
+local function returnFalse()
+    return false
+end
+
+local function returnZero()
+    return 0
+end
+
+local function returnOne()
+    return 1
+end
+
+local function noop() end
+
+stub("InCombatLockdown", returnFalse)
+stub("RegisterStateDriver", noop)
+stub("UnregisterStateDriver", noop)
+stub("RegisterAttributeDriver", noop)
+stub("UnregisterAttributeDriver", noop)
+stub("SecureHandlerWrapScript", noop)
+stub("SecureHandlerSetFrameRef", noop)
+stub("SecureHandlerExecute", noop)
+stub("CanExitVehicle", returnFalse)
+stub("IsVehicleAimAngleAdjustable", returnFalse)
+stub("UnitHasVehicleUI", returnFalse)
+stub("UnitInVehicle", returnFalse)
+stub("UnitUsingVehicle", returnFalse)
+stub("UnitControllingVehicle", returnFalse)
+stub("GetNumCompanions", returnZero)
+stub("GetCompanionInfo", noop)
+stub("GetNumGlyphSockets", returnZero)
+stub("GetGlyphSocketInfo", noop)
+stub("GetNumTalentGroups", returnOne)
+stub("GetActiveTalentGroup", returnOne)
+stub("InterfaceOptions_AddCategory", noop)
+stub("InterfaceOptionsFrame_OpenToCategory", noop)
+stub("SetModifiedClick", noop)
+stub("SaveBindings", noop)
+stub("GetCurrentBindingSet", returnOne)
+stub("GetModifiedClick", function()
+    return "NONE"
+end)
+
+if not _G.UIPARENT_MANAGED_FRAME_POSITIONS then
+    _G.UIPARENT_MANAGED_FRAME_POSITIONS = {}
+end
+
+local stringDefaults = {
+    SHIFT_KEY_TEXT = "SHIFT",
+    CTRL_KEY_TEXT = "CTRL",
+    ALT_KEY_TEXT = "ALT",
+    AUTO_SELF_CAST_KEY_TEXT = "Self Cast Key",
+    ALT_KEY = "ALT",
+    CTRL_KEY = "CTRL",
+    SHIFT_KEY = "SHIFT",
+    NONE_KEY = "None",
+}
+for k, v in pairs(stringDefaults) do
+    if not _G[k] then
+        _G[k] = v
+    end
+end
+
+if _G.UIDropDownMenu_SetWidth then
+    local origSetWidth = _G.UIDropDownMenu_SetWidth
+    _G.UIDropDownMenu_SetWidth = function(a, b, ...)
+        if type(a) == "table" and type(b) == "number" then
+            return origSetWidth(b, a, ...)
+        end
+        return origSetWidth(a, b, ...)
+    end
+end
+
+if _G.UIDropDownMenu_SetText then
+    local origSetText = _G.UIDropDownMenu_SetText
+    _G.UIDropDownMenu_SetText = function(a, b, ...)
+        if type(a) == "table" and type(b) == "string" then
+            return origSetText(b, a, ...)
+        end
+        return origSetText(a, b, ...)
+    end
+end
+
+if _G.ActionButton_GetPagedID then
+    local origGetPagedID = _G.ActionButton_GetPagedID
+    _G.ActionButton_GetPagedID = function(button)
+        local btn = button or this
+        if btn and btn.dragonUIActionID then
+            return btn.dragonUIActionID
+        end
+        if not btn or not btn:GetParent() then
+            local fallbackID = btn and btn.GetID and btn:GetID() or 1
+            return fallbackID > 0 and fallbackID or 1
+        end
+        local id = origGetPagedID(btn)
+        if not id or id < 1 then
+            return 1
+        end
+        return id
+    end
+end

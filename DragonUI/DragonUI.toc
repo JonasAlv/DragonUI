@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 11200
 ## Title: |cff1784d1DragonUI|r
 ## Notes: |cffcaf7faRetail-inspired modular UI addon for WoW 3.3.5a (WotLK).|r
 ## Version: 3.0
@@ -6,6 +6,9 @@
 ## SavedVariables: DragonUIDB
 ## OptionalDeps: Blizzard_TimeManager
 ## X-License: MIT for project-authored code; Blizzard art, fonts and bundled libraries keep their own terms (see THIRD_PARTY_NOTICES)
+
+# Vanilla 1.12 + ClassicAPI compatibility layer (must load first)
+VanillaCompat.lua
 
 # Core libraries (always loaded)
 libs\LibStub\LibStub.lua
