@@ -92,6 +92,13 @@ stub("BuffFrame_UpdateAllBuffAnchors", noop)
 stub("DebuffButton_UpdateAnchors", noop)
 stub("LFDSearchStatus_Update", noop)
 stub("GetNumDungeonMapLevels", returnZero)
+stub("AuraButton_Update", noop)
+stub("GetQuestDifficultyColor", function(level)
+    if _G.GetDifficultyColor then
+        return _G.GetDifficultyColor(level)
+    end
+    return { r = 1.0, g = 0.82, b = 0.0 }
+end)
 stub("FCF_FadeInChatFrame", noop)
 stub("FCF_FadeOutChatFrame", noop)
 stub("AutoCastShine_AutoCastStart", noop)
@@ -117,6 +124,11 @@ local stringDefaults = {
     FEATURE_BECOMES_AVAILABLE_AT_LEVEL = "Available at level %d.",
     PAPERDOLLFRAME_TOOLTIP_FORMAT = "%s",
     RESISTANCE_TOOLTIP_SUBTEXT = "Reduces %s damage taken from level %d enemies by %d%%.",
+    PLAYERSTAT_BASE_STATS = "Base Stats",
+    PLAYERSTAT_MELEE_COMBAT = "Melee",
+    PLAYERSTAT_RANGED_COMBAT = "Ranged",
+    PLAYERSTAT_SPELL_COMBAT = "Spell",
+    PLAYERSTAT_DEFENSES = "Defense",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then
@@ -129,6 +141,18 @@ if not _G.NUM_SHAPESHIFT_SLOTS then
 end
 if not _G.NUM_POSSESS_SLOTS then
     _G.NUM_POSSESS_SLOTS = 10
+end
+if not _G.BUFF_ACTUAL_DISPLAY then
+    _G.BUFF_ACTUAL_DISPLAY = 16
+end
+if not _G.DEBUFF_ACTUAL_DISPLAY then
+    _G.DEBUFF_ACTUAL_DISPLAY = 16
+end
+if not _G.BUFF_MAX_DISPLAY then
+    _G.BUFF_MAX_DISPLAY = 32
+end
+if not _G.DEBUFF_MAX_DISPLAY then
+    _G.DEBUFF_MAX_DISPLAY = 16
 end
 
 if _G.UIDropDownMenu_SetWidth then

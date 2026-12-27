@@ -39,7 +39,7 @@ local function EnsureSecureTrigger()
         return secureTrigger
     end
     -- No parent: a UIParent child would not fire OnShow while the UI is hidden (Alt+Z).
-    local trigger = CreateFrame("Frame", nil, nil, "SecureHandlerShowHideTemplate")
+    local trigger = CreateFrame("Frame", nil, nil, not addon.isVanilla and "SecureHandlerShowHideTemplate" or nil)
     trigger:SetSize(1, 1)
     trigger:Hide()
     trigger:SetAttribute("UIPanelLayout-defined", true)

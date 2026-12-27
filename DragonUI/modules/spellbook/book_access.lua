@@ -79,7 +79,7 @@ end
 
 local function buildMicroCatcher()
     catcher = CreateFrame("Button", "DragonUI_SpellbookMicroCatcher", UIParent,
-        "SecureHandlerClickTemplate,SecureHandlerStateTemplate")
+        not addon.isVanilla and "SecureHandlerClickTemplate,SecureHandlerStateTemplate" or nil)
     catcher:Hide()
     catcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     SecureHandlerSetFrameRef(catcher, "root", Book.root)

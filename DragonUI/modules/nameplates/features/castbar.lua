@@ -1710,7 +1710,7 @@ local function AuraBreaksActiveCast(spellId, combatSpellName)
             name = infoName
         end
     end
-    if not name or name == "" then
+    if type(name) ~= "string" or name == "" then
         return false
     end
     if castBreakNames[name] then return true end

@@ -505,19 +505,23 @@ local function setupVehiclePower()
     if not vehiclebar then return end
 
     local leave = VehicleMenuBarLeaveButton
-    FitRegion(leave, LEAVE_BOX, vehiclebar)
-    DressButtonFace(leave, "Highlight", EXIT_GLOW, GLOW_CROP, "ADD")
-    -- HookScript only: Blizzard's own OnClick on this button has to keep running.
-    if not leave.DragonUIClickHooked then
-        leave:HookScript("OnClick", VehicleExit)
-        leave.DragonUIClickHooked = true
+    if leave then
+        FitRegion(leave, LEAVE_BOX, vehiclebar)
+        DressButtonFace(leave, "Highlight", EXIT_GLOW, GLOW_CROP, "ADD")
+        -- HookScript only: Blizzard's own OnClick on this button has to keep running.
+        if not leave.DragonUIClickHooked then
+            leave:HookScript("OnClick", VehicleExit)
+            leave.DragonUIClickHooked = true
+        end
     end
 
     local tint = TOOLTIP_DEFAULT_BACKGROUND_COLOR
     for _, gauge in ipairs(GAUGE_BARS) do
         local bar = _G[gauge.name]
-        bar:SetParent(vehiclebar)
-        FitRegion(_G[gauge.name .. "Overlay"], GLASS_BOX, bar)
+        if bar then
+            bar:SetParent(vehiclebar)
+            FitRegion(_G[gauge.name .. "Overlay"], GLASS_BOX, bar)
+        end
 
         local fill = _G[gauge.name .. "Background"]
         fill:SetParent(bar)

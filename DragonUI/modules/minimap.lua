@@ -1271,16 +1271,28 @@ local function ReplaceBlizzardFrame(frame)
     end
 
     -- POI (Point of Interest) Custom Textures
-    minimapFrame:SetStaticPOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-static")
-    minimapFrame:SetCorpsePOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-corpse")
-    minimapFrame:SetPOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-guard")
-    minimapFrame:SetPlayerTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-player")
+    if minimapFrame.SetStaticPOIArrowTexture then
+        minimapFrame:SetStaticPOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-static")
+    end
+    if minimapFrame.SetCorpsePOIArrowTexture then
+        minimapFrame:SetCorpsePOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-corpse")
+    end
+    if minimapFrame.SetPOIArrowTexture then
+        minimapFrame:SetPOIArrowTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-guard")
+    end
+    if minimapFrame.SetPlayerTexture then
+        minimapFrame:SetPlayerTexture("Interface\\AddOns\\DragonUI\\Textures\\Minimap\\poi-player")
+    end
 
     -- Player arrow size (configurable)
     local playerArrowSize = addon.db and addon.db.profile and addon.db.profile.minimap and
                                 addon.db.profile.minimap.player_arrow_size or 16
-    minimapFrame:SetPlayerTextureHeight(playerArrowSize)
-    minimapFrame:SetPlayerTextureWidth(playerArrowSize)
+    if minimapFrame.SetPlayerTextureHeight then
+        minimapFrame:SetPlayerTextureHeight(playerArrowSize)
+    end
+    if minimapFrame.SetPlayerTextureWidth then
+        minimapFrame:SetPlayerTextureWidth(playerArrowSize)
+    end
 
     -- Blip texture (configurable: new DragonUI icons vs old Blizzard icons)
     local useNewBlipStyle = addon.db and addon.db.profile and addon.db.profile.minimap and
@@ -1291,7 +1303,9 @@ local function ReplaceBlizzardFrame(frame)
 
     local blipTexture = useNewBlipStyle and "Interface\\AddOns\\DragonUI\\Textures\\Minimap\\objecticons" or
                             'Interface\\Minimap\\ObjectIcons'
-    minimapFrame:SetBlipTexture(blipTexture)
+    if minimapFrame.SetBlipTexture then
+        minimapFrame:SetBlipTexture(blipTexture)
+    end
 
     -- =====================================================================
     -- BLIP TEXTURE PROTECTION: Override SetBlipTexture with a filter wrapper.
