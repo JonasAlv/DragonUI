@@ -182,7 +182,16 @@ local function build()
             if w <= 0 then return end
             description:SetWidth(w)
             content:SetSize(w, math.max(1, description:GetStringHeight() or 1))
-            if ScrollFrame_OnScrollRangeChanged then ScrollFrame_OnScrollRangeChanged(scroll) end
+            if ScrollFrame_OnScrollRangeChanged then
+                if addon.isVanilla then
+                    local prevThis = this
+                    this = scroll
+                    ScrollFrame_OnScrollRangeChanged(scroll:GetVerticalScrollRange() or 0)
+                    this = prevThis
+                else
+                    ScrollFrame_OnScrollRangeChanged(scroll)
+                end
+            end
         end
         scroll:HookScript("OnSizeChanged", resize)
         CP.UpdateDetailScroll = function() addon:After(0, resize) end

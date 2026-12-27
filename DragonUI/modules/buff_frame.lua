@@ -984,8 +984,10 @@ function BuffFrameModule:Enable()
     -- Set initial position: anchor BuffFrame and ConsolidatedBuffs to our frame
     original_BuffFrame_ClearAllPoints(BuffFrame)
     original_BuffFrame_SetPoint(BuffFrame, "TOPRIGHT", dragonUIBuffFrame, "TOPRIGHT", 0, 0)
-    original_CB_ClearAllPoints(ConsolidatedBuffs)
-    original_CB_SetPoint(ConsolidatedBuffs, "TOPRIGHT", dragonUIBuffFrame, "TOPRIGHT", 0, 0)
+    if ConsolidatedBuffs and original_CB_ClearAllPoints and original_CB_SetPoint then
+        original_CB_ClearAllPoints(ConsolidatedBuffs)
+        original_CB_SetPoint(ConsolidatedBuffs, "TOPRIGHT", dragonUIBuffFrame, "TOPRIGHT", 0, 0)
+    end
     BuffFrameModule:UpdatePosition()
     
     -- ========================================================================

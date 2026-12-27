@@ -402,7 +402,7 @@ local function CreateVehicleArtFrames()
         'Frame',
         'DragonUI_VehicleBar',
         vehicleArt,
-        'SecureHandlerStateTemplate'
+        not addon.isVanilla and 'SecureHandlerStateTemplate' or nil
     )
     vehiclebar:SetAllPoints(vehicleArt)
     -- vehiclebar is NOT hidden — it inherits visibility from vehicleArt
@@ -658,7 +658,8 @@ local function HookVehicleSlotUpdates()
     if slotUpdatesHooked then return end
     slotUpdatesHooked = true
     hooksecurefunc("ActionButton_Update", function(button)
-        if button.alwaysBonus and vehiclebar then
+        button = (type(button) == "table" and button) or this
+        if button and button.alwaysBonus and vehiclebar then
             HideEmptyVehicleButtons()
         end
     end)

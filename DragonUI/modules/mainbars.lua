@@ -1325,7 +1325,7 @@ local function CreateDragonflightUIRepBar()
     f.Border = CreateXpStrip(f, f.Bar, "OVERLAY", "XP\\Overlay", 1)
 
     -- Text (hover by default)
-    f.Text = f.Bar:CreateFontString(nil, "HIGHLIGHT", "SystemFont_Outline_Small")
+    f.Text = f.Bar:CreateFontString(nil, "HIGHLIGHT", addon.isVanilla and "GameFontNormalSmall" or "SystemFont_Outline_Small")
     f.Text:SetTextColor(1, 1, 1, 1)
     f.Text:SetPoint("CENTER", 0, 1)
 

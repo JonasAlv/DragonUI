@@ -83,6 +83,12 @@ stub("UnitCastingInfo", noop)
 stub("UnitChannelInfo", noop)
 stub("UnitFrame_UpdateTooltip", noop)
 stub("InspectFrame_UnitChanged", noop)
+stub("WorldMap_ToggleSizeDown", noop)
+stub("FCF_FadeInChatFrame", noop)
+stub("FCF_FadeOutChatFrame", noop)
+stub("AutoCastShine_AutoCastStart", noop)
+stub("AutoCastShine_AutoCastStop", noop)
+stub("CalendarGetDate", noop)
 
 if not _G.UIPARENT_MANAGED_FRAME_POSITIONS then
     _G.UIPARENT_MANAGED_FRAME_POSITIONS = {}
@@ -101,6 +107,8 @@ local stringDefaults = {
     OBJECTIVES_TRACKER_LABEL = "Objectives",
     STAT_FORMAT = "%s:",
     FEATURE_BECOMES_AVAILABLE_AT_LEVEL = "Available at level %d.",
+    PAPERDOLLFRAME_TOOLTIP_FORMAT = "%s",
+    RESISTANCE_TOOLTIP_SUBTEXT = "Reduces %s damage taken from level %d enemies by %d%%.",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then

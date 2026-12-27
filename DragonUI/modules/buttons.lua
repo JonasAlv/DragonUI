@@ -1159,7 +1159,14 @@ function addon.RefreshButtons()
                     count:SetAlpha(db.count.show and 1 or 0)
                 end
 
-                ActionButton_Update(button)
+                if addon.isVanilla then
+                    local prevThis = this
+                    this = button
+                    ActionButton_Update()
+                    this = prevThis
+                else
+                    ActionButton_Update(button)
+                end
             end
         end
     end
@@ -1198,7 +1205,7 @@ end
 function addon.StyleVehicleButtons(skipCombatGuard)
     if not IsModuleEnabled() then return end
     if skipCombatGuard or UnitHasVehicleUI('player') then
-        for seat = 1, VEHICLE_MAX_ACTIONBUTTONS do
+        for seat = 1, (VEHICLE_MAX_ACTIONBUTTONS or 0) do
             local vehicleSlot = NumberedGlobal('VehicleMenuBarActionButton', seat)
             if vehicleSlot then
                 StyleActionSlot(vehicleSlot, skipCombatGuard)

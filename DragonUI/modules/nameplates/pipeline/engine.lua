@@ -245,7 +245,7 @@ function E.SyncThreatCVar()
 end
 
 function E.SyncEnemyClassColorCVar()
-    if not GetCVar or not SetCVar then return end
+    if addon.isVanilla or not GetCVar or not SetCVar then return end
     local cfg = NP.config.GetCfg()
     if not NP.module.classColorCVarApplied then
         NP.module.savedShowClassColorInNameplate = GetCVar("ShowClassColorInNameplate")

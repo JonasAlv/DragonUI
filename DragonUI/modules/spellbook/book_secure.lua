@@ -281,7 +281,7 @@ function Book.PlaceArrows()
 end
 
 local function buildArrow(root, direction, step, offset)
-    local turner = CreateFrame("Button", nil, root, "SecureHandlerClickTemplate")
+    local turner = CreateFrame("Button", nil, root, not addon.isVanilla and "SecureHandlerClickTemplate" or nil)
     turner:SetSize(32, 32)
     turner.offset = offset
     turners[#turners + 1] = turner
