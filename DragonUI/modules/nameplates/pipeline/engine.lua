@@ -292,7 +292,7 @@ function E.SyncRetailStackingCVars()
 end
 
 function E.SyncShowVKeyCastbarCVar()
-    if not GetCVar or not SetCVar then return end
+    if addon.isVanilla or not GetCVar or not SetCVar then return end
     local cfg = NP.config.GetCfg()
     local cvar = "showVKeyCastbar"
 

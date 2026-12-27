@@ -449,6 +449,7 @@ end
 
 -- box = { width, height, point, x, y }, anchored to the region's own (possibly new) parent.
 local function FitRegion(region, box, parent)
+    if not region then return end
     if parent then region:SetParent(parent) end
     region:SetSize(box[1], box[2])
     region:SetSinglePoint(box[3], box[4], box[5])

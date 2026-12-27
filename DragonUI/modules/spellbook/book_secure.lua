@@ -299,7 +299,7 @@ local function buildArrow(root, direction, step, offset)
 end
 
 local function buildTabCatcher(root, cat)
-    local catcher = CreateFrame("Button", nil, root, "SecureHandlerClickTemplate")
+    local catcher = CreateFrame("Button", nil, root, not addon.isVanilla and "SecureHandlerClickTemplate" or nil)
     catcher:Hide()
     catcher:SetID(cat)
     catcher:SetFrameLevel(Book.Level("catcher"))

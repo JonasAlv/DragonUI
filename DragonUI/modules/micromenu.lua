@@ -2451,6 +2451,9 @@ function addon.RefreshBags()
 end
 
 local function ApplyLFGFrameStyle()
+    if not MiniMapLFGFrameIcon or not MiniMapLFGFrameBorder or not MiniMapLFGFrame or not MiniMapLFGFrame.eye then
+        return
+    end
     MiniMapLFGFrameIcon:SetScale(1.5)
     MiniMapLFGFrameBorder:SetTexture(nil)
     MiniMapLFGFrame.eye.texture:SetTexture(addon._dir .. 'Micromenu\\uigroupfinderflipbookeye.tga')

@@ -1193,9 +1193,11 @@ local function ReplaceBlizzardFrame(frame)
     if not isHybridMode then
         -- DragonUI positioning for elements anchored to the border top
         local minimapInstanceFrame = MiniMapInstanceDifficulty
-        minimapInstanceFrame:ClearAllPoints()
-        minimapInstanceFrame:SetPoint("TOP", MinimapBorderTop, 'BOTTOMRIGHT', -20, 6)
-        minimapInstanceFrame:SetScale(0.85) -- Fixed scale for difficulty icon
+        if minimapInstanceFrame then
+            minimapInstanceFrame:ClearAllPoints()
+            minimapInstanceFrame:SetPoint("TOP", MinimapBorderTop, 'BOTTOMRIGHT', -20, 6)
+            minimapInstanceFrame:SetScale(0.85) -- Fixed scale for difficulty icon
+        end
 
         local minimapTracking = MiniMapTracking
         minimapTracking:ClearAllPoints()
