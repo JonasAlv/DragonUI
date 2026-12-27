@@ -166,8 +166,9 @@ local function newRow(n)
     b.toggle = b:CreateTexture(nil, "ARTWORK")
     b.toggle:SetPoint("CENTER", b, "RIGHT", -16, 0)
 
-    b.label = b:CreateFontString(nil, "ARTWORK", "GameFontHighlightLeft")
-    b.count = b:CreateFontString(nil, "ARTWORK", "GameFontHighlightLeft")
+    local font = addon.isVanilla and "GameFontHighlight" or "GameFontHighlightLeft"
+    b.label = b:CreateFontString(nil, "ARTWORK", font)
+    b.count = b:CreateFontString(nil, "ARTWORK", font)
     b.count:SetPoint("LEFT", b.label, "RIGHT", 0, 0)
     buildSkillUp(b)
 

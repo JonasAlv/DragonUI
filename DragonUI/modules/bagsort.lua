@@ -1088,7 +1088,7 @@ local function TopUpStacks(donorBags, receiverBags, fullDonorsAllowed)
     local receiversLastFirst = CopyList(openStacks, true)
     local gaveAway = {}
     for _, donor in ipairs(CopyList(UnlockedCells(donorBags), true)) do
-        if donor.item and (fullDonorsAllowed or donor.qty < donor.cap) then
+        if donor.item and (fullDonorsAllowed or (tonumber(donor.qty) or 0) < (tonumber(donor.cap) or 0)) then
             for _, receiver in ipairs(receiversLastFirst) do
                 if donor.item and receiver.item == donor.item and receiver ~= donor
                     and receiver.qty ~= receiver.cap and not gaveAway[receiver] then

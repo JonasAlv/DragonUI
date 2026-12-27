@@ -3329,8 +3329,12 @@ function MinimapModule:UpdateSettings()
 
         local playerArrowSize = addon.db.profile.minimap.player_arrow_size
         if playerArrowSize then
-            Minimap:SetPlayerTextureHeight(playerArrowSize)
-            Minimap:SetPlayerTextureWidth(playerArrowSize)
+            if Minimap.SetPlayerTextureHeight then
+                Minimap:SetPlayerTextureHeight(playerArrowSize)
+            end
+            if Minimap.SetPlayerTextureWidth then
+                Minimap:SetPlayerTextureWidth(playerArrowSize)
+            end
         end
     end
 

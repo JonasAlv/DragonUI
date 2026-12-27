@@ -446,6 +446,7 @@ end
 
 -- The Lua gate is read from the CVar only at load, while the client honours the CVar live.
 function WM.ObjectivesShown()
+    if not WatchFrame then return false end
     return (WatchFrame.showObjectives and (pinsHeld or GetCVarBool("questPOI"))) and true or false
 end
 

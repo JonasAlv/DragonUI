@@ -429,7 +429,7 @@ function WM.BuildQuestDetail(panel)
         if questIndex then fill() end
     end)
 
-    detail.track = actionButton(TRACK_QUEST_ABBREV or L["Track"], function()
+    detail.track = actionButton(TRACK_QUEST_ABBREV or "Track", function()
         SelectQuestLogEntry(questIndex)
         if IsQuestWatched(questIndex) then RemoveQuestWatch(questIndex) else AddQuestWatch(questIndex) end
         -- No WatchFrame_Update() here; see setWatched in questlog.lua.
