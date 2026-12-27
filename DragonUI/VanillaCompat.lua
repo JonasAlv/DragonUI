@@ -56,6 +56,20 @@ stub("GetCurrentBindingSet", returnOne)
 stub("GetModifiedClick", function()
     return "NONE"
 end)
+stub("GetNumArenaOpponents", returnZero)
+stub("GetActionBarPage", returnOne)
+stub("GetCurrentMapAreaID", returnZero)
+stub("GetRealNumRaidMembers", function()
+    return (_G.GetNumRaidMembers and _G.GetNumRaidMembers()) or 0
+end)
+stub("UnitGroupRolesAssigned", function()
+    return "NONE"
+end)
+stub("ChatFrame_AddMessageEventFilter", noop)
+stub("ChatEdit_InsertLink", noop)
+stub("PlayerFrame_ToPlayerArt", noop)
+stub("PartyMemberFrame_UpdateAssignedRoles", noop)
+stub("UnitFrame_UpdateTooltip", noop)
 
 if not _G.UIPARENT_MANAGED_FRAME_POSITIONS then
     _G.UIPARENT_MANAGED_FRAME_POSITIONS = {}
@@ -70,11 +84,19 @@ local stringDefaults = {
     CTRL_KEY = "CTRL",
     SHIFT_KEY = "SHIFT",
     NONE_KEY = "None",
+    QUEST_POI_COMPLETE_SWAP = "",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then
         _G[k] = v
     end
+end
+
+if not _G.NUM_SHAPESHIFT_SLOTS then
+    _G.NUM_SHAPESHIFT_SLOTS = 10
+end
+if not _G.NUM_POSSESS_SLOTS then
+    _G.NUM_POSSESS_SLOTS = 10
 end
 
 if _G.UIDropDownMenu_SetWidth then

@@ -273,7 +273,7 @@ local function CreatePetbarFrame()
     
     local config = GetDynamicConfig()
     -- Reuse the named global if it exists — recreating via CreateFrame resets alpha to 1.
-    local petbar = _G.DragonUI_PetBar or CreateFrame('Frame', 'DragonUI_PetBar', UIParent, 'SecureHandlerStateTemplate')
+    local petbar = _G.DragonUI_PetBar or CreateFrame('Frame', 'DragonUI_PetBar', UIParent, (not addon.isVanilla) and 'SecureHandlerStateTemplate' or nil)
     petbar:SetAllPoints(anchor)
     petbar:SetScale(config.scale or 1.0)
     PetbarModule.petbar = petbar

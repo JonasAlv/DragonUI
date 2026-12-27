@@ -21,7 +21,7 @@ HealComm.ALL_HEALS, HealComm.CHANNEL_HEALS, HealComm.DIRECT_HEALS, HealComm.HOT_
 local COMM_PREFIX = "LHC40"
 local playerGUID, playerName, playerLevel
 local playerHealModifier = 1
-local IS_BUILD30300 = tonumber((select(4, GetBuildInfo()))) >= 30300
+local IS_BUILD30300 = (tonumber((select(4, GetBuildInfo()))) or 11200) >= 30300
 
 HealComm.callbacks = HealComm.callbacks or LibStub:GetLibrary("CallbackHandler-1.0"):New(HealComm)
 HealComm.spellData = HealComm.spellData or {}

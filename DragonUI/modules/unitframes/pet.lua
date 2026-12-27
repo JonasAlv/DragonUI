@@ -204,8 +204,8 @@ local function RaisePetGlows()
     local layer = CreateFrame("Frame", nil, PetFrame)
     layer:SetAllPoints(PetFrame)
     layer:SetFrameLevel(math.max(PetFrameHealthBar:GetFrameLevel(), PetFrameManaBar:GetFrameLevel()) + 1)
-    _G.PetAttackModeTexture:SetParent(layer)
-    _G.PetFrameFlash:SetParent(layer)
+    if _G.PetAttackModeTexture then _G.PetAttackModeTexture:SetParent(layer) end
+    if _G.PetFrameFlash then _G.PetFrameFlash:SetParent(layer) end
     moduleState.frame.glowLayer = layer
 end
 

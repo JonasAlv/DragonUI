@@ -491,7 +491,7 @@ local function ShareActionButtonRefs(header, count)
     for slot = 1, count do
         local refName = "ActionButton" .. slot
         local slotButton = _G[refName]
-        if slotButton then
+        if slotButton and header.SetFrameRef then
             header:SetFrameRef(refName, slotButton)
         end
     end

@@ -40,8 +40,8 @@ local original_BuffFrame_SetPoint = BuffFrame.SetPoint
 local original_BuffFrame_ClearAllPoints = BuffFrame.ClearAllPoints
 
 -- Save original ConsolidatedBuffs methods — same lock pattern as BuffFrame
-local original_CB_SetPoint = ConsolidatedBuffs.SetPoint
-local original_CB_ClearAllPoints = ConsolidatedBuffs.ClearAllPoints
+local original_CB_SetPoint = ConsolidatedBuffs and ConsolidatedBuffs.SetPoint
+local original_CB_ClearAllPoints = ConsolidatedBuffs and ConsolidatedBuffs.ClearAllPoints
 
 -- Flag: when true, our SetPoint/ClearAllPoints overrides are active
 local buffFramePositionLocked = false

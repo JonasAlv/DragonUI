@@ -155,7 +155,7 @@ local function CreateStanceFrames()
     
     local holder = CreateFrame('Frame', 'DragonUI_StanceHolder', UIParent)
     holder:SetSize(HOLDER_EDGE, HOLDER_EDGE)
-    local bar = CreateFrame('Frame', 'DragonUI_StanceBar', holder, 'SecureHandlerStateTemplate')
+    local bar = CreateFrame('Frame', 'DragonUI_StanceBar', holder, (not addon.isVanilla) and 'SecureHandlerStateTemplate' or nil)
     anchor, stancebar = holder, bar
     StanceModule.frames.anchor, StanceModule.frames.stancebar = holder, bar
     bar:SetAllPoints(holder)

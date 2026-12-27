@@ -24,7 +24,7 @@ local SUBGROUP = { DOT_CIRCLE, 0, 1, 0, 1, "party" }
 local RAID = { CIRCLE, 0, 1, 0, 1, "raid" }
 local ICONS, NAME_COLORS = {}, {}
 
-for class, c in pairs(CLASS_ICON_TCOORDS) do
+for class, c in pairs(CLASS_ICON_TCOORDS or CLASS_BUTTONS or {}) do
     ICONS[class] = { CLASS_ICONS, c[1], c[2], c[3], c[4], "icon" }
 end
 for class, c in pairs(RAID_CLASS_COLORS) do

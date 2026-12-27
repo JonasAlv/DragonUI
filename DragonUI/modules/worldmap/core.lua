@@ -556,6 +556,7 @@ end
 
 -- Blizzard reads these once, at VARIABLES_LOADED, and toggles itself down there; later costs a reload.
 local function prepareWindowedMode()
+    if addon.isVanilla then return end
     if not GetCVarBool("miniWorldMap") then SetCVar("miniWorldMap", 1) end
     if not GetCVarBool("advancedWorldMap") then SetCVar("advancedWorldMap", 1) end
 end

@@ -204,7 +204,7 @@ end
 
 function Book.BuildWindow()
     local root = CreateFrame("Frame", "DragonUI_SpellbookFrame", UIParent,
-        "SecureHandlerShowHideTemplate,SecureHandlerMouseWheelTemplate")
+        (not addon.isVanilla) and "SecureHandlerShowHideTemplate,SecureHandlerMouseWheelTemplate" or nil)
     Book.root = root
     root:Hide()
     root:SetSize(Book.WIDE_W, Book.HEIGHT)

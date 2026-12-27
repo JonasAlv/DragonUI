@@ -297,7 +297,7 @@ local function hookBlizzardResize()
     if resizeHooked or not _G.PanelTemplates_TabResize then return end
     resizeHooked = true
     hooksecurefunc("PanelTemplates_TabResize", function(t)
-        if reasserting or not t or not t._duiReskinned then return end
+        if reasserting or type(t) ~= "table" or not t._duiReskinned then return end
         reasserting = true
         -- Tabs on a window of ours other than the character panel carry their own chain.
         if t._duiRelayout then t._duiRelayout() else rechain() end

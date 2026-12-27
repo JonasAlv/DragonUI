@@ -381,6 +381,7 @@ function UF.TargetStyle.Create(opts)
     end
 
     local function ApplyPortraitLayout()
+        if not Portrait then return end
         local layout = UF.GetFrameSkin()[Kind()].portrait
         Portrait:ClearAllPoints()
         Portrait:SetSize(layout.w, layout.h)

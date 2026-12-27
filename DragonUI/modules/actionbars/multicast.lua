@@ -235,7 +235,7 @@ local function CreateMulticastFrames()
     MulticastModule.frames.anchor = anchor
     
     -- Create totem bar frame
-    totembar = CreateFrame('Frame', 'DragonUI_TotemBar', anchor, 'SecureHandlerStateTemplate')
+    totembar = CreateFrame('Frame', 'DragonUI_TotemBar', anchor, (not addon.isVanilla) and 'SecureHandlerStateTemplate' or nil)
     totembar:SetAllPoints(anchor)
     MulticastModule.frames.totembar = totembar
     

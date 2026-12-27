@@ -75,6 +75,15 @@ local function Read(key, slot)
         local id = GetInventoryItemID("player", key == EQUIP and slot or BankButtonIDToInvSlotID(NUM_BAGS + slot, 1))
         return id, id and 1
     end
+    if not GetContainerItemID then
+        local link = GetContainerItemLink(key, slot)
+        local id = link and tonumber(string.match(link, "item:(%d+)"))
+        if id then
+            local quality, count = ContainerQuality(key, slot)
+            return id, count or 1, quality
+        end
+        return
+    end
     local id = GetContainerItemID(key, slot)
     if id then
         local quality, count = ContainerQuality(key, slot)

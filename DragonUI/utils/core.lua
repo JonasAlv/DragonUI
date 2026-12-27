@@ -163,10 +163,28 @@ functions.SetupPageArrow = function(button, parent, direction, yOffset)
 end
 
 functions.InjectWidgetAPI = function(object)
-	local methods = getmetatable(object).__index
-	for name, method in pairs(api) do
-		if not object[name] then
-			methods[name] = method
+	local mt = getmetatable(object)
+	local methods = mt and mt.__index
+	if type(methods) == "table" then
+		for name, method in pairs(api) do
+			if not object[name] then
+				methods[name] = method
+			end
+		end
+	elseif type(mt) == "table" and type(methods) == "function" then
+		local origIndex = methods
+		mt.__index = function(tbl, key)
+			local val = origIndex(tbl, key)
+			if val ~= nil then
+				return val
+			end
+			return api[key]
+		end
+	else
+		for name, method in pairs(api) do
+			if not object[name] then
+				object[name] = method
+			end
 		end
 	end
 end

@@ -144,7 +144,7 @@ local function ApplyNoopChangesImpl()
     local vehicleModuleEnabled = addon.db and addon.db.profile
         and addon.db.profile.modules and addon.db.profile.modules.vehicle
         and addon.db.profile.modules.vehicle.enabled
-    if vehicleModuleEnabled then
+    if vehicleModuleEnabled and VehicleMenuBar then
         VehicleMenuBar:UnregisterAllEvents()
         VehicleMenuBar:Hide()
         VehicleMenuBar:SetAlpha(0)
