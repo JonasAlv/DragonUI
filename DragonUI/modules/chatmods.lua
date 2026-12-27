@@ -1250,12 +1250,12 @@ local function ApplyStickyChannels()
         }
     end
 
-    ChatTypeInfo.BN_WHISPER.sticky = 0
-    ChatTypeInfo.EMOTE.sticky = 0
-    ChatTypeInfo.OFFICER.sticky = 1
-    ChatTypeInfo.RAID_WARNING.sticky = 0
-    ChatTypeInfo.WHISPER.sticky = 1
-    ChatTypeInfo.YELL.sticky = 0
+    if ChatTypeInfo.BN_WHISPER then ChatTypeInfo.BN_WHISPER.sticky = 0 end
+    if ChatTypeInfo.EMOTE then ChatTypeInfo.EMOTE.sticky = 0 end
+    if ChatTypeInfo.OFFICER then ChatTypeInfo.OFFICER.sticky = 1 end
+    if ChatTypeInfo.RAID_WARNING then ChatTypeInfo.RAID_WARNING.sticky = 0 end
+    if ChatTypeInfo.WHISPER then ChatTypeInfo.WHISPER.sticky = 1 end
+    if ChatTypeInfo.YELL then ChatTypeInfo.YELL.sticky = 0 end
 
     ApplyTabAlphaGlobals(GetModuleConfig())
 end

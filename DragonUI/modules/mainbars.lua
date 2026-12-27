@@ -599,15 +599,17 @@ local function SetupMainBarPageDriver(mainBar)
     ShareActionButtonRefs(mainBar, 12)
 
     -- Globals set by Execute persist in this header's restricted environment for _onstate-page.
-    mainBar:Execute([[
-        mainPageButtons = newtable()
-        for slot = 1, 12 do
-            local handle = self:GetFrameRef("ActionButton" .. slot)
-            if handle then
-                mainPageButtons[#mainPageButtons + 1] = handle
+    if mainBar.Execute then
+        mainBar:Execute([[
+            mainPageButtons = newtable()
+            for slot = 1, 12 do
+                local handle = self:GetFrameRef("ActionButton" .. slot)
+                if handle then
+                    mainPageButtons[#mainPageButtons + 1] = handle
+                end
             end
-        end
-    ]])
+        ]])
+    end
     mainBar:SetAttribute("_onstate-page", [[
         local page = tonumber(newstate)
         for _, handle in ipairs(mainPageButtons) do

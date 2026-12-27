@@ -208,6 +208,7 @@ local RETIRED = {
 
 -- Parked here between filter-menu visits; only a real click on it runs its OnClick clean.
 local function retirePermanently()
+    if not WorldMapQuestShowObjectives then return end
     if WorldMapQuestShowObjectives:GetParent() == holder then return end
     WorldMapQuestShowObjectives:SetParent(holder)
 end

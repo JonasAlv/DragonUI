@@ -1120,10 +1120,12 @@ local function ReplaceBlizzardFrame(frame)
     if not isHybridMode then
         -- DragonUI clock/calendar positioning (anchored to DragonUI's border top)
         local timeClockButton = TimeManagerClockButton
-        timeClockButton:GetRegions():Hide()
-        timeClockButton:ClearAllPoints()
-        timeClockButton:SetPoint("RIGHT", MinimapBorderTop, "RIGHT", -5, 0)
-        timeClockButton:SetWidth(30)
+        if timeClockButton then
+            timeClockButton:GetRegions():Hide()
+            timeClockButton:ClearAllPoints()
+            timeClockButton:SetPoint("RIGHT", MinimapBorderTop, "RIGHT", -5, 0)
+            timeClockButton:SetWidth(30)
+        end
 
         local gameTimeFrame = GameTimeFrame
         gameTimeFrame:ClearAllPoints()

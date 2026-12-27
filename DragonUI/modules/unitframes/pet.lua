@@ -412,7 +412,9 @@ local function ReplaceBlizzardPetFrame()
         ConfigurePetThreatGlow()
         
         --  HOOK to maintain configuration
-        hooksecurefunc(_G.PetFrameFlash, "Show", ConfigurePetThreatGlow)
+        if _G.PetFrameFlash then
+            hooksecurefunc(_G.PetFrameFlash, "Show", ConfigurePetThreatGlow)
+        end
         
         moduleState.hooks.threatGlow = true
     end

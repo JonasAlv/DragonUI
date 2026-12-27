@@ -353,7 +353,7 @@ local GetHotkeyText = addon.GetHotkeyText
 local function styleHotkey(button)
     if not IsModuleEnabled() then return end
     
-	if not button then return end
+	if type(button) ~= "table" or not button.GetName then return end
 	local buttonName = button:GetName()
 	if not buttonName then return end
 	
@@ -529,11 +529,11 @@ local function StoreOriginalButtonState(button)
     local normal = _G[name..'NormalTexture'] or button:GetNormalTexture()
 
     ButtonsModule.originalValues[button] = {
-        normalTexture = normal and normal:GetTexture(),
-        normalSize = normal and {normal:GetSize()},
+        normalTexture = type(normal) == "table" and normal.GetTexture and normal:GetTexture() or nil,
+        normalSize = type(normal) == "table" and normal.GetSize and {normal:GetSize()} or nil,
         normalPoints = {},
-        normalVertexColor = normal and {normal:GetVertexColor()},
-        normalDrawLayer = normal and normal:GetDrawLayer(),
+        normalVertexColor = type(normal) == "table" and normal.GetVertexColor and {normal:GetVertexColor()} or nil,
+        normalDrawLayer = type(normal) == "table" and normal.GetDrawLayer and normal:GetDrawLayer() or nil,
         size = {button:GetSize()},
         checkedTexture = button:GetCheckedTexture() and button:GetCheckedTexture():GetTexture(),
         checkedDrawLayer = button:GetCheckedTexture() and button:GetCheckedTexture():GetDrawLayer(),

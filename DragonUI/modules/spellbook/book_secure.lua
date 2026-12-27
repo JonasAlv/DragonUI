@@ -231,7 +231,7 @@ function Book.ArmCaster(button)
 end
 
 local function buildSlot(root, slot)
-    local seat = CreateFrame("Button", nil, root, "SecureActionButtonTemplate,SecureHandlerDragTemplate")
+    local seat = CreateFrame("Button", nil, root, (not addon.isVanilla) and "SecureActionButtonTemplate,SecureHandlerDragTemplate" or nil)
     seat:Hide()
     seat:SetID(slot)
     seat:SetSize(Book.GRID.iconButton, Book.GRID.iconButton)

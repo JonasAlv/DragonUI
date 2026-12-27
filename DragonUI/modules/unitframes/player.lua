@@ -2843,6 +2843,7 @@ local function SecureGuard_Install()
         return
     end
 
+    if addon.isVanilla then return end
     secureAnchor = CreateFrame("Frame", "DragonUI_PlayerSecureAnchor", UIParent, "SecureFrameTemplate")
     secureAnchor:SetAllPoints(Module.playerFrame)
 

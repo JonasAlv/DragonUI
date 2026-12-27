@@ -1241,7 +1241,9 @@ function UF.TargetStyle.Create(opts)
 
         -- ---- Configure portrait ----
         ApplyPortraitLayout()
-        Portrait:SetDrawLayer("ARTWORK", 0)
+        if Portrait then
+            Portrait:SetDrawLayer("ARTWORK", 0)
+        end
 
         ApplyHitRect()
 

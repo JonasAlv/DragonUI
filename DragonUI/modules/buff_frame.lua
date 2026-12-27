@@ -973,12 +973,14 @@ function BuffFrameModule:Enable()
         -- Noop when locked
     end
     
-    ConsolidatedBuffs.SetPoint = function(self, ...)
-        if not buffFramePositionLocked or not dragonUIBuffFrame then
-            return original_CB_SetPoint(self, ...)
+    if ConsolidatedBuffs then
+        ConsolidatedBuffs.SetPoint = function(self, ...)
+            if not buffFramePositionLocked or not dragonUIBuffFrame then
+                return original_CB_SetPoint(self, ...)
+            end
+            original_CB_ClearAllPoints(self)
+            original_CB_SetPoint(self, "TOPRIGHT", dragonUIBuffFrame, "TOPRIGHT", 0, 0)
         end
-        original_CB_ClearAllPoints(self)
-        original_CB_SetPoint(self, "TOPRIGHT", dragonUIBuffFrame, "TOPRIGHT", 0, 0)
     end
     
     -- Set initial position: anchor BuffFrame and ConsolidatedBuffs to our frame

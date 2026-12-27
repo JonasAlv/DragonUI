@@ -563,7 +563,7 @@ local function setupMailTabHooks()
     if not tabResizeHooked and _G.PanelTemplates_TabResize then
         tabResizeHooked = true
         hooksecurefunc("PanelTemplates_TabResize", function(t)
-            if tabReasserting or not t or not t._duiTabReskinned then return end
+            if tabReasserting or type(t) ~= "table" or not t._duiTabReskinned then return end
             tabReasserting = true
             rechainMailTabs()
             tabReasserting = false

@@ -207,7 +207,7 @@ local function RebuildButtonList()
         end
     end
 
-    for i = 1, VEHICLE_MAX_ACTIONBUTTONS do
+    for i = 1, (VEHICLE_MAX_ACTIONBUTTONS or 0) do
         local button = _G["VehicleMenuBarActionButton" .. i]
         if button then
             list[#list + 1] = button
