@@ -218,8 +218,16 @@ stub("PartyMemberFrame_UpdateOnlineStatus", noop)
 stub("WorldMap_ToggleSizeUp", noop)
 stub("FloatingChatFrame_OnMouseScroll", noop)
 stub("GetArenaTeam", noop)
-stub("UnitCastingInfo", noop)
-stub("UnitChannelInfo", noop)
+stub("UnitCastingInfo", function(unit)
+    if _G.C_Spell and _G.C_Spell.UnitCastingInfo then
+        return _G.C_Spell.UnitCastingInfo(unit)
+    end
+end)
+stub("UnitChannelInfo", function(unit)
+    if _G.C_Spell and _G.C_Spell.UnitChannelInfo then
+        return _G.C_Spell.UnitChannelInfo(unit)
+    end
+end)
 stub("UnitFrame_UpdateTooltip", noop)
 stub("UnitThreatSituation", returnZero)
 stub("UnitDetailedThreatSituation", noop)
