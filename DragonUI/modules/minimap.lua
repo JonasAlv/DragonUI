@@ -3380,7 +3380,7 @@ local function GetClockTextFrame()
 end
 
 local function SetShowClockCVar(enabled)
-    if not (GetCVar and SetCVar) then
+    if addon.isVanilla or not (GetCVar and SetCVar) then
         return
     end
 

@@ -276,6 +276,8 @@ local stringDefaults = {
     PLAYERSTAT_RANGED_COMBAT = "Ranged",
     PLAYERSTAT_SPELL_COMBAT = "Spell",
     PLAYERSTAT_DEFENSES = "Defense",
+    LFD_LEVEL_FORMAT_RANGE = "(%d - %d)",
+    LFD_LEVEL_FORMAT_SINGLE = "(%d)",
 }
 for k, v in pairs(stringDefaults) do
     if not _G[k] then

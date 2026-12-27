@@ -82,9 +82,20 @@ local function buildMicroCatcher()
         not addon.isVanilla and "SecureHandlerClickTemplate,SecureHandlerStateTemplate" or nil)
     catcher:Hide()
     catcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    SecureHandlerSetFrameRef(catcher, "root", Book.root)
-    catcher:SetAttribute("_onclick", Book.SNIPPET.micro)
-    catcher:SetAttribute("_onstate-vehicle", Book.SNIPPET.vehicle)
+    if addon.isVanilla then
+        catcher:SetScript("OnClick", function(_, btn)
+            if not enabled() then return end
+            if Book.IsOpen() then
+                Book.CloseBook()
+            else
+                Book.OpenBook(btn == "RightButton")
+            end
+        end)
+    else
+        SecureHandlerSetFrameRef(catcher, "root", Book.root)
+        catcher:SetAttribute("_onclick", Book.SNIPPET.micro)
+        catcher:SetAttribute("_onstate-vehicle", Book.SNIPPET.vehicle)
+    end
     catcher.SpellbookSync = Book.SyncLoud
     catcher:SetScript("OnEnter", microEnter)
     catcher:SetScript("OnLeave", microLeave)
@@ -172,8 +183,19 @@ function Book.InstallAccess()
     local keyButton = CreateFrame("Button", "DragonUI_SpellbookToggle", UIParent, not addon.isVanilla and "SecureHandlerClickTemplate" or nil)
     keyButton:Hide()
     keyButton:RegisterForClicks("AnyUp")
-    SecureHandlerSetFrameRef(keyButton, "root", Book.root)
-    keyButton:SetAttribute("_onclick", Book.SNIPPET.keys)
+    if addon.isVanilla then
+        keyButton:SetScript("OnClick", function()
+            if not enabled() then return end
+            if Book.IsOpen() then
+                Book.CloseBook()
+            else
+                Book.OpenBook(false)
+            end
+        end)
+    else
+        SecureHandlerSetFrameRef(keyButton, "root", Book.root)
+        keyButton:SetAttribute("_onclick", Book.SNIPPET.keys)
+    end
     keyButton.SpellbookSync = Book.SyncLoud
     bindKeys()
 

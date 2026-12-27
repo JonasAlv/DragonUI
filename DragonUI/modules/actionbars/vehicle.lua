@@ -602,6 +602,7 @@ local function positionVehicleButtons()
     if not vehiclebar or InCombatLockdown() then return end
 
     local count = VEHICLE_MAX_ACTIONBUTTONS
+    if not count or count <= 0 then return end
     local rowWidth = count * SLOT_SIZE + (count - 1) * SLOT_GAP
     -- The mechanical art's tray fits the row at -20, and its pitch controls stay up on seats without pitch.
     local onTray = vehicleArt.MechanicalArt:IsShown() or IsVehicleAimAngleAdjustable()
