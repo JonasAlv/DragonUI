@@ -220,12 +220,18 @@ stub("FloatingChatFrame_OnMouseScroll", noop)
 stub("GetArenaTeam", noop)
 stub("UnitCastingInfo", function(unit)
     if _G.C_Spell and _G.C_Spell.UnitCastingInfo then
-        return _G.C_Spell.UnitCastingInfo(unit)
+        local name, displayName, texture, startTime, endTime, isTradeskill, castID, notInterruptible, spellID =
+            _G.C_Spell.UnitCastingInfo(unit)
+        if not name then return nil end
+        return name, "", displayName, texture, startTime, endTime, isTradeskill, castID, notInterruptible, spellID
     end
 end)
 stub("UnitChannelInfo", function(unit)
     if _G.C_Spell and _G.C_Spell.UnitChannelInfo then
-        return _G.C_Spell.UnitChannelInfo(unit)
+        local name, displayName, texture, startTime, endTime, isTradeskill, notInterruptible, spellID =
+            _G.C_Spell.UnitChannelInfo(unit)
+        if not name then return nil end
+        return name, "", displayName, texture, startTime, endTime, isTradeskill, notInterruptible, spellID
     end
 end)
 stub("UnitFrame_UpdateTooltip", noop)
